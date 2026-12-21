@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Good first issues
+    url: https://github.com/SaieshwarTech/wifi-recon/labels/good%20first%20issue
+    about: New here? These are scoped, beginner-friendly tasks to start with.
+  - name: Contributing guide
+    url: https://github.com/SaieshwarTech/wifi-recon/blob/main/CONTRIBUTING.md
+    about: How to set up a dev environment and send your first pull request.
