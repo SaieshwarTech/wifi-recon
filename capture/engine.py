@@ -238,8 +238,10 @@ class LiveMonitor:
     """Drives a FrameProcessor from a live monitor-mode interface."""
 
     def __init__(self, iface: str, channels: list[int] | None = None,
-                 hop_interval: float = 0.5):
+                 hop_interval: float = 0.5,
+                 lock_channel: int | None = None):
         self.iface = iface
+        self.lock_channel = lock_channel
         self.channels = channels or DEFAULT_CHANNELS
         self.hop_interval = hop_interval
         self.processor = FrameProcessor()
@@ -263,8 +265,12 @@ class LiveMonitor:
             self._stop.wait(self.hop_interval)
 
     def start(self) -> None:
-        self._hopper = threading.Thread(target=self._hop_loop, daemon=True)
-        self._hopper.start()
+        if self.lock_channel is not None:
+            # Pin the interface to one channel and skip the hop loop.
+            self._set_channel(self.lock_channel)
+        else:
+            self._hopper = threading.Thread(target=self._hop_loop, daemon=True)
+            self._hopper.start()
         sniff(
             iface=self.iface,
             prn=self.processor.process,
