@@ -18,6 +18,8 @@ from capture.engine import LiveMonitor, DEFAULT_CHANNELS
 
 IFACE = os.environ.get("WIFI_RECON_IFACE", "")
 HOP = float(os.environ.get("WIFI_RECON_HOP", "0.5"))
+_LOCK = os.environ.get("WIFI_RECON_CHANNEL", "")
+LOCK_CHANNEL = int(_LOCK) if _LOCK.strip() else None
 DEMO = os.environ.get("WIFI_RECON_DEMO", "") not in ("", "0", "false")
 
 app = FastAPI(title="wifi-recon")
@@ -45,7 +47,7 @@ def _startup() -> None:
         # No interface configured: serve an empty, honest snapshot so the UI
         # loads and clearly shows "no capture running" rather than faking data.
         return
-    monitor = LiveMonitor(IFACE, hop_interval=HOP)
+    monitor = LiveMonitor(IFACE, hop_interval=HOP, lock_channel=LOCK_CHANNEL)
     _sniff_thread = threading.Thread(target=monitor.start, daemon=True)
     _sniff_thread.start()
 
@@ -78,6 +80,7 @@ def status() -> dict:
         "current_channel": monitor.current_channel if monitor else None,
         "channels": DEFAULT_CHANNELS,
         "hop_interval": HOP,
+        "locked_channel": LOCK_CHANNEL,
     }
 
 
