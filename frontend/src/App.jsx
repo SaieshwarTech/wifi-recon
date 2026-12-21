@@ -66,7 +66,10 @@ function ApRow({ ap }) {
     <tr>
       <td><SignalBar rssi={ap.rssi} /></td>
       <td className="ssid">{ap.ssid ?? <em className="hidden">&lt;hidden&gt;</em>}</td>
-      <td className="mono dim">{ap.bssid}</td>
+      <td>
+        <div className="mono dim">{ap.bssid}</div>
+        {ap.vendor && <div className="vendor">{ap.vendor}</div>}
+      </td>
       <td className="center">{ap.channel ?? "—"}</td>
       <td><span className={`badge ${ENC_CLASS[ap.encryption] || "enc-weak"}`}>{ap.encryption}</span></td>
       <td className="center">{ap.client_count}</td>
@@ -157,6 +160,7 @@ export default function App() {
                 {probing.map((c) => (
                   <li key={c.mac}>
                     <span className="mono dim">{c.mac}</span>
+                    {c.vendor && <span className="vendor"> · {c.vendor}</span>}
                     <span className="probe-ssids">
                       {c.probes.map((s) => <span key={s} className="chip">{s}</span>)}
                     </span>

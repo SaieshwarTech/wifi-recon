@@ -7,3 +7,6 @@ dist/
 *.pcap
 *.cap
 captures/
+
+# optional full IEEE OUI registry (not shipped)
+capture/data/oui.csv

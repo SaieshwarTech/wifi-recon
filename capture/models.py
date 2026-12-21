@@ -17,6 +17,7 @@ def _now() -> float:
 class AccessPoint:
     bssid: str
     ssid: str | None = None          # None = hidden/not yet seen in a beacon
+    vendor: str | None = None        # resolved from the BSSID's OUI
     channel: int | None = None
     rssi: int | None = None          # most recent signal, dBm
     rssi_best: int | None = None     # strongest seen, dBm
@@ -37,6 +38,7 @@ class AccessPoint:
         return {
             "bssid": self.bssid,
             "ssid": self.ssid,
+            "vendor": self.vendor,
             "channel": self.channel,
             "rssi": self.rssi,
             "rssi_best": self.rssi_best,
@@ -53,6 +55,7 @@ class AccessPoint:
 class Client:
     mac: str
     bssid: str | None = None         # AP it is associated with, if known
+    vendor: str | None = None        # resolved from the MAC's OUI
     rssi: int | None = None
     packets: int = 0
     probes: set[str] = field(default_factory=set)   # SSIDs it has probed for
@@ -69,6 +72,7 @@ class Client:
         return {
             "mac": self.mac,
             "bssid": self.bssid,
+            "vendor": self.vendor,
             "rssi": self.rssi,
             "packets": self.packets,
             "probes": sorted(self.probes),

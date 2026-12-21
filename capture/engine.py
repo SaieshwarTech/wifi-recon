@@ -32,6 +32,7 @@ from scapy.all import (
 AKM_SAE = 8  # SAE authentication key management suite => WPA3
 
 from capture.models import AccessPoint, Client, Event
+from capture import oui
 
 BROADCAST = "ff:ff:ff:ff:ff:ff"
 
@@ -158,7 +159,7 @@ class FrameProcessor:
             return
         ap = self.aps.get(bssid)
         if ap is None:
-            ap = AccessPoint(bssid=bssid)
+            ap = AccessPoint(bssid=bssid, vendor=oui.lookup(bssid))
             self.aps[bssid] = ap
         ssid = _parse_ssid(pkt)
         if ssid is not None:
@@ -214,7 +215,7 @@ class FrameProcessor:
     def _client(self, mac: str) -> Client:
         cli = self.clients.get(mac)
         if cli is None:
-            cli = Client(mac=mac)
+            cli = Client(mac=mac, vendor=oui.lookup(mac))
             self.clients[mac] = cli
         return cli
 
