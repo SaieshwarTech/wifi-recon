@@ -78,6 +78,10 @@ function ApRow({ ap }) {
 
 export default function App() {
   const { data, connected } = useLiveData();
+  const [demo, setDemo] = useState(false);
+  useEffect(() => {
+    fetch("/api/status").then((r) => r.json()).then((s) => setDemo(!!s.demo)).catch(() => {});
+  }, []);
   const aps = useMemo(
     () => [...data.aps].sort((a, b) => (b.rssi ?? -999) - (a.rssi ?? -999)),
     [data.aps]
@@ -105,6 +109,12 @@ export default function App() {
           <b>{data.stats.frames.toLocaleString()}</b> frames
         </div>
       </header>
+
+      {demo && (
+        <div className="demo-banner">
+          PREVIEW — sample data for UI demonstration, not a live capture.
+        </div>
+      )}
 
       {data.events.length > 0 && (
         <div className="alert">

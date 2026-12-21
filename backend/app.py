@@ -18,6 +18,7 @@ from capture.engine import LiveMonitor, DEFAULT_CHANNELS
 
 IFACE = os.environ.get("WIFI_RECON_IFACE", "")
 HOP = float(os.environ.get("WIFI_RECON_HOP", "0.5"))
+DEMO = os.environ.get("WIFI_RECON_DEMO", "") not in ("", "0", "false")
 
 app = FastAPI(title="wifi-recon")
 app.add_middleware(
@@ -29,11 +30,17 @@ app.add_middleware(
 
 monitor: LiveMonitor | None = None
 _sniff_thread: threading.Thread | None = None
+_demo_processor = None
 
 
 @app.on_event("startup")
 def _startup() -> None:
-    global monitor, _sniff_thread
+    global monitor, _sniff_thread, _demo_processor
+    if DEMO:
+        # Preview-only: serve isolated sample data (see capture/demo.py).
+        from capture.demo import build_demo_processor
+        _demo_processor = build_demo_processor()
+        return
     if not IFACE:
         # No interface configured: serve an empty, honest snapshot so the UI
         # loads and clearly shows "no capture running" rather than faking data.
@@ -54,11 +61,20 @@ def _empty_snapshot() -> dict:
             "stats": {"frames": 0, "ap_count": 0, "client_count": 0, "uptime": 0}}
 
 
+def _current_snapshot() -> dict:
+    if _demo_processor is not None:
+        return _demo_processor.snapshot()
+    if monitor is not None:
+        return monitor.processor.snapshot()
+    return _empty_snapshot()
+
+
 @app.get("/api/status")
 def status() -> dict:
     return {
         "iface": IFACE or None,
         "capturing": monitor is not None,
+        "demo": DEMO,
         "current_channel": monitor.current_channel if monitor else None,
         "channels": DEFAULT_CHANNELS,
         "hop_interval": HOP,
@@ -67,7 +83,7 @@ def status() -> dict:
 
 @app.get("/api/snapshot")
 def snapshot() -> dict:
-    return monitor.processor.snapshot() if monitor else _empty_snapshot()
+    return _current_snapshot()
 
 
 @app.websocket("/ws/activity")
@@ -75,8 +91,7 @@ async def ws_activity(ws: WebSocket) -> None:
     await ws.accept()
     try:
         while True:
-            snap = monitor.processor.snapshot() if monitor else _empty_snapshot()
-            await ws.send_text(json.dumps(snap))
+            await ws.send_text(json.dumps(_current_snapshot()))
             await asyncio.sleep(1.0)
     except WebSocketDisconnect:
         pass
