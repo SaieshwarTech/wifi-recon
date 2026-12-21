@@ -84,6 +84,7 @@ tbody td { padding: 11px 10px; border-bottom: 1px solid var(--panel-2); }
 tbody tr:hover { background: var(--panel-2); }
 .ssid { font-weight: 600; }
 .hidden { color: var(--dim); font-style: italic; font-weight: 400; }
+.vendor { font-size: 11px; color: var(--accent); opacity: 0.85; margin-top: 2px; }
 .empty { color: var(--dim); text-align: center; padding: 24px; font-size: 13px; }
 
 .sig { display: flex; align-items: center; gap: 8px; min-width: 120px; }
