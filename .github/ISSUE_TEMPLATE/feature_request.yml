@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an idea or improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: What are you trying to do that's hard or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like to see? Rough sketches/ideas are fine.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - capture engine (802.11 parsing / monitor)
+        - backend (FastAPI / WebSocket)
+        - frontend (dashboard)
+        - scripts / setup
+        - docs
+        - other
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Ground rules
+      options:
+        - label: This is for monitoring / defensive use on networks I own or am authorised to test.
+          required: true

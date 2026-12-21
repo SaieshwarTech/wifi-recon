@@ -94,6 +94,32 @@ Stands on the shoulders of the open-source wireless community — the
 tooling, and the [Scapy](https://scapy.net) project, which make raw 802.11
 capture and parsing possible.
 
+## 🤝 Get involved
+
+New contributors are genuinely welcome — this project is small and easy to get
+into. A great first step:
+
+1. Read the [Contributing guide](CONTRIBUTING.md).
+2. Pick a [**`good first issue`**](https://github.com/SaieshwarTech/wifi-recon/labels/good%20first%20issue) —
+   each one has context, where to start, and acceptance criteria.
+3. Open a PR. Questions welcome in the issue first.
+
+Ideas on the board right now: OUI→vendor lookup, 5 GHz channel hopping, pcap
+export, per-channel activity graph, lock-to-channel mode.
+
+## 👥 Contributors
+
+Everyone who has contributed code to wifi-recon. This grid is generated from
+GitHub's official [contributor graph](https://github.com/SaieshwarTech/wifi-recon/graphs/contributors) —
+it only ever shows people whose pull requests have actually been merged.
+
+<a href="https://github.com/SaieshwarTech/wifi-recon/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=SaieshwarTech/wifi-recon" alt="wifi-recon contributors" />
+</a>
+
+_Want your avatar here? [Send a PR](CONTRIBUTING.md) — that's the only way in,
+and it's open to anyone._
+
 ## ⚖️ Legal & ethics
 
 Passive monitoring of frames around you is a legal grey area in many

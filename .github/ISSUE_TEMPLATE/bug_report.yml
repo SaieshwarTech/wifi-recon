@@ -1,0 +1,43 @@
+name: Bug report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to file a bug! Please fill in what you can.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: When I run a capture on channel 6, the AP table stays empty…
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. sudo scripts/setup_monitor.sh up wlan1
+        2. sudo WIFI_RECON_IFACE=wlan1 .venv/bin/python scripts/run_backend.py
+        3. open http://localhost:5173
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Adapter / driver
+      description: Output of `iw dev` + the driver (e.g. MT7601U / mt7601u).
+    validations:
+      required: false
+  - type: input
+    id: os
+    attributes:
+      label: OS / kernel
+      placeholder: Arch Linux, kernel 6.x
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Backend output or browser console errors.
+      render: shell
